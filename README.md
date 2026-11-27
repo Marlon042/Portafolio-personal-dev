@@ -26,7 +26,7 @@ Portafolio web personal con un sistema de administración para gestionar proyect
 
 ## Requisitos
 
-- Node.js 22 o posterior.
+- Node.js 26.x (Vercel usa esta versión y aplica automáticamente sus actualizaciones de seguridad).
 - npm.
 - Un proyecto de Supabase para usar el contenido dinámico y el panel de administración.
 
