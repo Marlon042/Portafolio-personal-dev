@@ -1,11 +1,18 @@
 'use client'
 
+import type { MouseEvent } from 'react'
+import { LuChevronDown, LuDownload } from 'react-icons/lu'
 import { MsgIcon } from '@/utils/icons'
 import { useLanguage } from '@/context/LanguageContext'
 import ContactForm from './ContactForm'
 
 const ContactSection = () => {
   const { t } = useLanguage()
+
+  const closeCVMenu = (event: MouseEvent<HTMLAnchorElement>) => {
+    const menu = event.currentTarget.closest('details')
+    if (menu instanceof HTMLDetailsElement) menu.open = false
+  }
 
   return (
     <section
@@ -21,12 +28,34 @@ const ContactSection = () => {
             </p>
           </div>
 
-          <button
-            onClick={downloadCV}
-            aria-label="Download CV"
-            className="bg-accent max-w-max cursor-pointer rounded-lg px-[14px] py-[10px] text-center text-sm font-medium text-[#00071E]">
-            {t('contact.downloadCV')}
-          </button>
+          <details className="group relative max-w-max">
+            <summary className="bg-accent flex cursor-pointer list-none items-center gap-2 rounded-lg px-[14px] py-[10px] text-center text-sm font-medium text-[#00071E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18f2e5]">
+              <LuDownload aria-hidden="true" className="size-4" />
+              {t('contact.downloadCV')}
+              <LuChevronDown
+                aria-hidden="true"
+                className="size-4 transition-transform group-open:rotate-180"
+              />
+            </summary>
+            <div className="bg-primary border-border absolute top-full z-10 mt-2 grid min-w-full gap-1 rounded-lg border p-1 shadow-xl">
+              <a
+                href="/CV_Marlon_Gutiérrez_V_Español.pdf"
+                download="CV_Marlon_Gutiérrez_V_Español.pdf"
+                onClick={closeCVMenu}
+                className="text-neutral hover:bg-secondary hover:text-accent whitespace-nowrap rounded-md px-3 py-2 text-sm transition-colors"
+              >
+                {t('contact.downloadCVSpanish')}
+              </a>
+              <a
+                href="/CV_Marlon_Gutiérrez_V_English.pdf"
+                download="CV_Marlon_Gutiérrez_V_English.pdf"
+                onClick={closeCVMenu}
+                className="text-neutral hover:bg-secondary hover:text-accent whitespace-nowrap rounded-md px-3 py-2 text-sm transition-colors"
+              >
+                {t('contact.downloadCVEnglish')}
+              </a>
+            </div>
+          </details>
         </div>
 
         <div className="space-y-2">
@@ -58,15 +87,6 @@ const ContactSection = () => {
       <ContactForm />
     </section>
   )
-
-  function downloadCV() {
-    const link = document.createElement('a');
-    link.href = '/CV_Marlon_Gutiérrez_V_English.pdf';
-    link.download = 'CV_Marlon_Gutiérrez_V_English.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }
 }
 
 export default ContactSection
