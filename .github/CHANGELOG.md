@@ -4,6 +4,8 @@
 
 ### Cambiado
 - **Sección de contacto** — El número telefónico ahora incluye el ícono de WhatsApp y abre un chat nuevo con un mensaje de contacto prellenado
+- **Descarga del CV** — El botón ahora permite elegir entre las versiones en español e inglés
+- **Soporte técnico y mantenimiento** — Actualizados los íconos para representar mejor cada servicio
 
 ## [No liberado]
 
