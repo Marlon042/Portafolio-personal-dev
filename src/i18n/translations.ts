@@ -49,7 +49,7 @@ const es = {
   'studyPlan.title': 'Mi camino en Ingeniería en Sistemas',
   'studyPlan.description':
     'Actualmente estudio Ingeniería en Sistemas. Consulta el plan de estudios de la carrera y conoce las áreas de formación que forman parte de este recorrido.',
-  'studyPlan.link': 'Ver plan de estudios (PDF)',
+  'studyPlan.link': 'Descargar plan de estudios (PDF)',
   'contact.letsTalk': 'Hablemos',
   'contact.help': 'Estoy listo para ayudarle',
   'contact.subtitle': 'Construyo aplicaciones pensadas para resolver necesidades reales',
@@ -71,7 +71,7 @@ const es = {
   'form.submitting': 'Enviando...',
   'footer.resume': 'Resumen',
   'footer.description':
-    'Estudiante de Ingeniería en Sistemas de la UNA, apasionado por el desarrollo web y la creación de experiencias digitales únicas.',
+    'Estudiante de Ingeniería en Sistemas de Información de la UNA, apasionado por la tecnología y con experiencia e interés en desarrollo fullstack y soporte técnico. Me gusta enfocarme en analizar problemas y ofrecer soluciones prácticas para computadoras, software y dispositivos móviles.',
   'footer.moreAboutUs': 'Más sobre nosotros',
   'footer.contactUs': 'Contáctanos',
   'footer.location': 'Ubicación',
@@ -124,7 +124,7 @@ const en: Record<string, string> = {
   'studyPlan.title': 'My Systems Engineering journey',
   'studyPlan.description':
     'I am currently studying Systems Engineering. View the program curriculum and explore the areas of study that shape this journey.',
-  'studyPlan.link': 'View study plan (PDF)',
+  'studyPlan.link': 'Download study plan (PDF)',
   'contact.letsTalk': "Let's talk",
   'contact.help': "I'm ready to help you",
   'contact.subtitle': 'I build applications designed to solve real needs',
@@ -146,7 +146,7 @@ const en: Record<string, string> = {
   'form.submitting': 'Sending...',
   'footer.resume': 'Summary',
   'footer.description':
-    'Systems Engineering student at UNA, passionate about web development and creating unique digital experiences.',
+    'Information Systems Engineering student at UNA, passionate about technology, with experience and an interest in full-stack development and technical support. I enjoy analyzing problems and providing practical solutions for computers, software, and mobile devices.',
   'footer.moreAboutUs': 'More about us',
   'footer.contactUs': 'Contact us',
   'footer.location': 'Location',
