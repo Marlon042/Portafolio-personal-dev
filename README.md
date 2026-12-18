@@ -80,8 +80,9 @@ Portafolio web personal con un sistema de administración para gestionar proyect
 | `CONTACT_EMAIL` | Opcional | Dirección que recibe las notificaciones enviadas mediante Resend. |
 | `AI_GEMINI_API_KEY` | Opcional | Activa las herramientas de generación y traducción asistidas por IA del editor del blog. |
 | `AI_MODEL` | Opcional | Modelo Gemini que se intenta primero; si no se define, se usa `gemini-flash-latest`. |
+| `GITHUB_TOKEN` | Opcional | Token privado de solo lectura usado en el servidor para consultar el calendario de contribuciones de GitHub. Nunca debe llevar el prefijo `NEXT_PUBLIC_`. |
 
-Cloudinary, Resend y Gemini son integraciones opcionales. Sin configurar Resend, los mensajes de contacto siguen guardándose en Supabase, pero no se envía el correo de notificación. Las funciones que dependen de Cloudinary o Gemini requieren sus respectivas credenciales.
+Cloudinary, Resend, Gemini y GitHub son integraciones opcionales. Sin configurar Resend, los mensajes de contacto siguen guardándose en Supabase, pero no se envía el correo de notificación. Las funciones que dependen de Cloudinary, Gemini o GitHub requieren sus respectivas credenciales. Para mostrar la actividad de GitHub, configura `GITHUB_TOKEN` en el entorno del servidor y habilita la sección desde Admin → Settings.
 
 ## Comandos
 

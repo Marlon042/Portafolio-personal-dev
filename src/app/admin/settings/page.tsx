@@ -1,7 +1,9 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { saveGitHubActivitySettings } from '@/actions/github-activity'
 import { getSiteConfig, updateSiteConfig } from '@/actions/site-config'
+import { supabase } from '@/lib/supabase'
 
 const STYLES = ['pulse', 'shimmer', 'wave', 'gradient', 'cyber', 'neon', 'quantum', 'terminal', 'powershell'] as const
 
@@ -17,6 +19,10 @@ export default function AdminSettings() {
   const [skeletonDelay, setSkeletonDelay] = useState(2000)
   const [skSaving, setSkSaving] = useState(false)
   const [skMsg, setSkMsg] = useState('')
+  const [githubEnabled, setGithubEnabled] = useState(false)
+  const [githubUsername, setGithubUsername] = useState('Marlon042')
+  const [githubSaving, setGithubSaving] = useState(false)
+  const [githubMsg, setGithubMsg] = useState('')
   const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
@@ -26,6 +32,8 @@ export default function AdminSettings() {
       if (config.projects_slide_interval) setSlideInterval(config.projects_slide_interval)
       if (config.skeleton_style) setSkeletonStyle(config.skeleton_style)
       if (config.skeleton_delay) setSkeletonDelay(config.skeleton_delay)
+      if (config.github_activity_enabled === true) setGithubEnabled(true)
+      if (typeof config.github_username === 'string') setGithubUsername(config.github_username)
       setLoaded(true)
     })
   }, [])
@@ -74,6 +82,25 @@ export default function AdminSettings() {
       setSkMsg(err instanceof Error ? err.message : 'Error saving')
     }
     setSkSaving(false)
+  }
+
+  const saveGitHubSettings = async () => {
+    setGithubSaving(true)
+    setGithubMsg('')
+    try {
+      const { data: { session }, error } = await supabase.auth.getSession()
+      if (error) throw new Error(error.message)
+      if (!session) throw new Error('Your admin session has expired. Sign in again.')
+
+      await saveGitHubActivitySettings(session.access_token, {
+        enabled: githubEnabled,
+        username: githubUsername,
+      })
+      setGithubMsg('GitHub settings saved!')
+    } catch (err) {
+      setGithubMsg(err instanceof Error ? err.message : 'Error saving GitHub settings')
+    }
+    setGithubSaving(false)
   }
 
   return (
@@ -178,6 +205,53 @@ export default function AdminSettings() {
             <p className="mt-2 text-xs text-[#607b96]">
               Lower = faster, Higher = slower. Default 4000ms.
             </p>
+          </div>
+
+          {/* GitHub Activity */}
+          <div className="rounded-lg border border-[#607b96]/20 bg-[#0d1a3b] p-5">
+            <h2 className="mb-1 text-sm font-semibold text-white">GitHub Contributions</h2>
+            <p className="mb-4 text-xs text-[#607b96]">
+              Show a compact contribution calendar and a link to your GitHub profile on the home page.
+            </p>
+            <label className="mb-4 flex w-fit items-center gap-2 text-sm text-white">
+              <input
+                type="checkbox"
+                checked={githubEnabled}
+                onChange={(event) => setGithubEnabled(event.target.checked)}
+                className="size-4 accent-[#5565e8]"
+              />
+              Show GitHub activity section
+            </label>
+            <div className="mb-4 max-w-sm">
+              <label htmlFor="github-username" className="mb-1 block text-xs text-[#607b96]">
+                GitHub username
+              </label>
+              <input
+                id="github-username"
+                type="text"
+                value={githubUsername}
+                onChange={(event) => setGithubUsername(event.target.value)}
+                autoComplete="off"
+                className="w-full rounded border border-[#607b96]/40 bg-[#011627] px-3 py-2 text-sm text-white outline-none focus:border-[#18f2e5]"
+              />
+            </div>
+            <p className="mb-4 max-w-2xl text-xs text-[#607b96]">
+              Set the private GITHUB_TOKEN environment variable on the server to enable contribution data. Never paste the token here or expose it in browser code.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                onClick={saveGitHubSettings}
+                disabled={githubSaving || !githubUsername.trim()}
+                className="rounded bg-[#5565e8] px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-[#4555d8] disabled:opacity-50"
+              >
+                {githubSaving ? 'Saving...' : 'Save GitHub Settings'}
+              </button>
+              {githubMsg && (
+                <span className={`text-sm ${githubMsg === 'GitHub settings saved!' ? 'text-green-400' : 'text-red-400'}`}>
+                  {githubMsg}
+                </span>
+              )}
+            </div>
           </div>
 
           {/* Skeleton Loading */}
