@@ -166,7 +166,7 @@ const ProjectDetailsDialog: React.FC<ProjectDetailsDialogProps> = ({ project, im
                   className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-primary transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <PreviewIcon className="size-4" />
-                  <span>Live Preview</span>
+                  <span>{t('projects.livePreview')}</span>
                 </a>
               )}
               {project.githubLink && (

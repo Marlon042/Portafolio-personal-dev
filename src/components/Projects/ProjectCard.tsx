@@ -158,7 +158,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ data, index = 0 }) => {
                   target="_blank"
                   rel="noopener noreferrer">
                   <PreviewIcon className="h-auto w-[18px] md:w-5" />
-                  <span>Live Preview</span>
+                  <span>{t('projects.livePreview')}</span>
                 </a>
               )}
               {githubLink && (
