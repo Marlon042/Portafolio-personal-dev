@@ -9,6 +9,7 @@
 - **Resumen del footer** — Actualizado para destacar el desarrollo web y el soporte técnico
 - **Plan de estudios** — El enlace ahora indica que permite descargar el PDF
 - **Actividad de GitHub** — Calendario interactivo con total anual, selector de los cuatro años recientes, meses, leyenda visual y tooltips; incluye enlace al perfil y configuración desde el panel de administración
+- **Controles flotantes** — Rediseñados los selectores de idioma y tema como píldoras oscuras sin borde claro permanente, con iconos y realce de acento al interactuar
 
 ## [No liberado]
 

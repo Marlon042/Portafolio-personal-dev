@@ -50,17 +50,32 @@ const ThemeMenu = () => {
   if (pathname.startsWith('/admin')) return null
 
   return (
-    <div ref={menuRef} className="fixed right-6 bottom-4 z-50 md:right-11 md:bottom-11">
-      <div
+    <div ref={menuRef} className="fixed right-6 bottom-4 z-50 md:right-6 md:bottom-11">
+      <button
+        type="button"
         onClick={() => setShowThemeMenu(!showThemeMenu)}
-        className="bg-neutral cursor-pointer rounded-full p-1.5 md:p-2">
-        <div className="bg-primary grid grid-cols-2 place-content-center gap-0.5 rounded-full p-1.5 md:p-2">
-          <div className="size-[7px] rounded-t-full rounded-bl-full bg-[#B13753] md:size-[10px]"></div>
-          <div className="size-[7px] rounded-t-full rounded-br-full bg-[#BAA32B] md:size-[10px]"></div>
-          <div className="size-[7px] rounded-tl-full rounded-b-full bg-[#3178C6] md:size-[10px]"></div>
-          <div className="size-[7px] rounded-tr-full rounded-b-full bg-[#50B359] md:size-[10px]"></div>
-        </div>
-      </div>
+        aria-label={t('theme.select')}
+        aria-expanded={showThemeMenu}
+        className="flex items-center justify-center gap-2 rounded-full bg-secondary/90 px-3 py-2 text-primary-content shadow-lg shadow-black/20 backdrop-blur-md transition hover:bg-secondary hover:text-accent hover:shadow-[0_0_18px_rgba(24,242,229,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <svg
+          aria-hidden="true"
+          className="size-4 text-accent md:size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.45-3.38 1.5 1.5 0 0 1 1.1-2.57H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9Z" />
+          <circle cx="7.5" cy="10" r="1" fill="#18f2e5" stroke="none" />
+          <circle cx="11" cy="7.5" r="1" fill="#5565e8" stroke="none" />
+          <circle cx="15" cy="8.5" r="1" fill="#BAA32B" stroke="none" />
+          <circle cx="7.5" cy="14" r="1" fill="#50B359" stroke="none" />
+        </svg>
+        <span className="text-xs font-medium md:text-sm">{t('theme.button')}</span>
+      </button>
 
       {showThemeMenu && (
         <div className="bg-secondary animate-fade-in border-border absolute right-0 bottom-full mb-5 space-y-3 rounded-xl border p-3 md:space-y-4 md:p-5">

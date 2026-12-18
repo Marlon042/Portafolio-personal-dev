@@ -10,7 +10,7 @@ interface LanguageSwitcherProps {
 }
 
 const LanguageSwitcher = ({ variant = 'floating' }: LanguageSwitcherProps) => {
-  const { lang, setLang } = useLanguage()
+  const { lang, setLang, t } = useLanguage()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -30,18 +30,18 @@ const LanguageSwitcher = ({ variant = 'floating' }: LanguageSwitcherProps) => {
     <div ref={ref} className={variant === 'floating' ? 'fixed right-6 bottom-20 z-50 md:right-6 md:bottom-26' : 'relative z-50'}>
       <button
         onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-label={t('language.change')}
         className={`flex w-full items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
           variant === 'floating'
-            ? 'bg-neutral cursor-pointer rounded-full p-1 md:p-1.5'
+            ? 'cursor-pointer rounded-full bg-secondary/90 px-3 py-2 text-primary-content shadow-lg shadow-black/20 backdrop-blur-md hover:bg-secondary hover:text-accent hover:shadow-[0_0_18px_rgba(24,242,229,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
             : 'cursor-pointer border border-[#607b96]/40 bg-[#1e2d50] text-white hover:bg-[#2a3d6b]'
         }`}>
         {variant === 'floating' ? (
-          <div className="bg-primary flex items-center gap-1 rounded-full px-2 py-0.5 md:px-3 md:py-1">
-            <GlobeIcon className="h-4 w-4 md:h-5 md:w-5" />
-            <span className="text-primary-content text-xs font-medium md:text-sm">
-              {current?.label || 'ES'}
-            </span>
-          </div>
+          <>
+            <GlobeIcon className="size-4 text-accent md:size-5" />
+            <span className="text-xs font-medium md:text-sm">{current?.label || 'ES'}</span>
+          </>
         ) : (
           <>
             <GlobeIcon className="size-4 shrink-0" />
