@@ -8,7 +8,7 @@
 - **Soporte técnico y mantenimiento** — Actualizados los íconos para representar mejor cada servicio
 - **Resumen del footer** — Actualizado para destacar el desarrollo web y el soporte técnico
 - **Plan de estudios** — El enlace ahora indica que permite descargar el PDF
-- **Actividad de GitHub** — Añadido un calendario compacto de contribuciones con total anual y controles en el panel de administración
+- **Actividad de GitHub** — Calendario interactivo con total anual, selector de los cuatro años recientes, meses, leyenda visual y tooltips; incluye enlace al perfil y configuración desde el panel de administración
 
 ## [No liberado]
 

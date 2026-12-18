@@ -5,7 +5,20 @@ import { getSupabaseServer } from '@/lib/supabase-server'
 const DEFAULT_GITHUB_USERNAME = 'Marlon042'
 const GITHUB_USERNAME_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/
 
-export async function GET() {
+export async function GET(request: Request) {
+  const currentYear = new Date().getUTCFullYear()
+  const requestedYear = new URL(request.url).searchParams.get('year')
+  const year = requestedYear === null ? currentYear : Number(requestedYear)
+
+  if (
+    (requestedYear !== null && !/^\d{4}$/.test(requestedYear)) ||
+    !Number.isInteger(year) ||
+    year < currentYear - 3 ||
+    year > currentYear
+  ) {
+    return NextResponse.json({ error: 'Invalid contribution year' }, { status: 400 })
+  }
+
   const supabase = getSupabaseServer()
   const { data: rawSettings, error } = await supabase
     .from('site_config')
@@ -36,8 +49,8 @@ export async function GET() {
   }
 
   try {
-    const calendar = await getGitHubContributionCalendar(username)
-    return NextResponse.json({ enabled: true, username, calendar })
+    const calendar = await getGitHubContributionCalendar(username, year)
+    return NextResponse.json({ enabled: true, username, year, calendar })
   } catch (error) {
     console.error('Failed to load GitHub contribution calendar', error)
     return NextResponse.json(

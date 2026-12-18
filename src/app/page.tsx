@@ -15,9 +15,9 @@ export default async function Home() {
       <Skills />
       <div className="mx-auto my-8 max-w-[1200px] px-4 md:my-[3.75rem]">
         <ProjectsAccordion />
-        <GitHubActivitySection />
         <DynamicAccordion identifier="services" />
         <DynamicAccordion identifier="support" />
+        <GitHubActivitySection />
         <StudyPlanSection />
         <ContactSection />
       </div>

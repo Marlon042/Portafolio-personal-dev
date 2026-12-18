@@ -41,6 +41,7 @@ const contributionQuery = `
 
 export async function getGitHubContributionCalendar(
   username: string,
+  year: number,
 ): Promise<GitHubContributionCalendar> {
   const loadCalendar = unstable_cache(
     async () => {
@@ -49,9 +50,12 @@ export async function getGitHubContributionCalendar(
         throw new Error('GITHUB_TOKEN is not configured')
       }
 
-      const to = new Date()
-      const from = new Date(to)
-      from.setUTCFullYear(from.getUTCFullYear() - 1)
+      const currentYear = new Date().getUTCFullYear()
+      const from = new Date(Date.UTC(year, 0, 1))
+      const to =
+        year === currentYear
+          ? new Date()
+          : new Date(Date.UTC(year, 11, 31, 23, 59, 59))
 
       const response = await fetch('https://api.github.com/graphql', {
         method: 'POST',
@@ -86,7 +90,7 @@ export async function getGitHubContributionCalendar(
 
       return calendar
     },
-    ['github-contribution-calendar', username],
+    ['github-contribution-calendar', username, String(year)],
     { revalidate: 21600 },
   )
 
