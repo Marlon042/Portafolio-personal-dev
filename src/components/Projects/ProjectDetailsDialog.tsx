@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { useLanguage } from '@/context/LanguageContext'
 import { Project } from '@/lib/types'
-import { ArrowLeftIcon, ArrowRightIcon, CloseIcon, GithubIcon, PreviewIcon } from '@/utils/icons'
+import { ArrowLeftIcon, ArrowRightIcon, CloseIcon, EyeIcon, GithubIcon } from '@/utils/icons'
 
 interface ProjectDetailsDialogProps {
   project: Project
@@ -165,7 +165,7 @@ const ProjectDetailsDialog: React.FC<ProjectDetailsDialogProps> = ({ project, im
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-primary transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  <PreviewIcon className="size-4" />
+                  <EyeIcon className="size-4" />
                   <span>{t('projects.livePreview')}</span>
                 </a>
               )}

@@ -3,7 +3,7 @@
 import { Project } from '@/lib/types'
 import Image from 'next/image'
 import { FC, SVGProps, useState, useEffect, useRef } from 'react'
-import { Earning, EyeIcon, GithubIcon, Likes, PreviewIcon, Star, Timer } from '../../utils/icons'
+import { Earning, EyeIcon, GithubIcon, Likes, Star, Timer } from '../../utils/icons'
 import { getSiteConfig } from '@/actions/site-config'
 import { useLanguage } from '@/context/LanguageContext'
 import ProjectDetailsDialog from './ProjectDetailsDialog'
@@ -157,7 +157,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ data, index = 0 }) => {
                   className="text-accent flex gap-2 text-sm underline underline-offset-[3px] transition-all duration-75 ease-linear hover:scale-105 md:text-base"
                   target="_blank"
                   rel="noopener noreferrer">
-                  <PreviewIcon className="h-auto w-[18px] md:w-5" />
+                  <EyeIcon className="size-[18px] md:size-5" />
                   <span>{t('projects.livePreview')}</span>
                 </a>
               )}

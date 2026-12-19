@@ -10,6 +10,7 @@
 - **Plan de estudios** — El enlace ahora indica que permite descargar el PDF
 - **Actividad de GitHub** — Calendario interactivo con total anual, selector de los cuatro años recientes, meses, leyenda visual y tooltips; incluye enlace al perfil y configuración desde el panel de administración
 - **Controles flotantes** — Rediseñados los selectores de idioma y tema como píldoras oscuras sin borde claro permanente, con iconos y realce de acento al interactuar
+- **Vista previa de proyectos** — Sustituido el icono del enlace por un ojo para identificar mejor la acción de ver en línea
 
 ## [No liberado]
 
